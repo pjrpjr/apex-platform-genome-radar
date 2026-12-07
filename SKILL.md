@@ -7,7 +7,7 @@ Query the live Top 115+ revenue-proven Agent-Native platforms & YC25/26 standout
 - Card: `https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live`
 - x402 Base USDC: `https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live`
 - Public Leaderboard: `https://pjrpjr.github.io/apex-platform-genome-radar/`
-- Stdio MCP Command: `docker run -i --rm ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.0`
+- Stdio MCP Command: `docker run -i --rm ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.1`
 
 ## Supported Inputs (`mode`)
 

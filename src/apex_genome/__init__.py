@@ -1,6 +1,6 @@
 """Apex Agent-Native Platform Genome & Viral Launch Radar (pure stdlib)."""
 
-__version__ = "1.5.0"
+__version__ = "1.5.1"
 
 from .engine import LIST_PRICE_MICROS, VALID_MODES, query_genome
 from .mcp_server import dispatch_tool, handle_jsonrpc_message, serve_mcp_stdio

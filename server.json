@@ -3,7 +3,7 @@
   "name": "io.github.pjrpjr/apex-platform-genome-radar",
   "title": "Apex Platform Genome Radar",
   "description": "Pure external Top 115+ Agent-Native Platform Genome, 2nd-order launch tracker, X video anatomy & diff_feed.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "websiteUrl": "https://pjrpjr.github.io/apex-platform-genome-radar/",
   "repository": {
     "url": "https://github.com/pjrpjr/apex-platform-genome-radar",
@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.0",
+      "identifier": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.1",
       "transport": {
         "type": "stdio"
       }

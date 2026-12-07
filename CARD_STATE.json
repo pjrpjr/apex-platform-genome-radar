@@ -1,57 +1,43 @@
 {
   "card_id": "apex-platform-genome-radar",
+  "version": "1.5.0",
   "title": "Apex Agent-Native Platform Genome & Viral Launch Radar (Top 116 S/A/B Purified)",
   "scale": "organ",
   "layer": "L2_sovereign_organism",
   "tier": "curated",
   "mother": "singularity-cmd",
-  "spec_ref": "SPEC-006",
+  "spec_ref": "SPEC-007",
   "bazaar_card_id": "apex_platform_genome_radar_live",
   "hand_id": "h_apex_platform_genome_radar_v1",
   "seller_owner_id": "p2p_9c0d3f3e50ff",
   "price_micros": 50000,
   "status": "ACTIVE",
   "external_stranger_usd": 0.0,
-  "used_cards": [
-    "us_zero_ram_web_markdown_fetch_live",
-    "bazaar_intel_ad_social_waterfall_live"
-  ],
+  "stats_live": {
+    "platforms_total": 116,
+    "platforms_live_http": 115,
+    "ambitious_launches_total": 1286,
+    "s_tier_launches": 54,
+    "a_tier_launches": 365,
+    "x_video_patterns_total": 157,
+    "latest_cursor": 1559
+  },
   "repos": {
     "public_mit": "https://github.com/pjrpjr/apex-platform-genome-radar",
     "release_tag": "v1.5.0",
-    "ghcr_oci": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.0",
     "portal_url": "https://pjrpjr.github.io/apex-platform-genome-radar/",
-    "causal_bazaar_cards": "https://github.com/pjrpjr/causal-bazaar-cards"
+    "causal_bazaar_cards": "https://github.com/pjrpjr/causal-bazaar-cards",
+    "causal_bazaar_cards_commit": "dd04982"
   },
   "live_endpoints": {
     "bazaar_card": "https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live",
-    "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live",
-    "mcp_streamable_http": "https://bazaar.fastmesh.dev/mcp"
-  },
-  "metrics_live_crawl": {
-    "platforms_total": 116,
-    "platforms_live_http": 115,
-    "ambitious_launches_total": 1295,
-    "s_tier_launches": 46,
-    "a_tier_launches": 371,
-    "x_video_patterns_total": 158,
-    "interactive_platforms_total": 90,
-    "latest_cursor": 1569,
-    "portal_index_bytes": 33743
-  },
-  "racknerd_infra": {
-    "db_path": "/root/ainaive-work/apex_genome_radar/genome.sqlite3",
-    "cron": "0 6 * * * /root/ainaive-work/apex_genome_radar/run_daily_crawl.sh",
-    "runner_service": "bazaar-hand-runner",
-    "bridge_service": "bazaar-store-bridge"
+    "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live"
   },
   "verified_receipts": {
+    "v15_launches_stier": "r_a8659da0ed8e",
+    "v15_x_videos": "r_b347d074c553",
     "leaderboard_cold": "r_4994445ffe5e",
     "leaderboard_warm_10pct": "r_2b5199d08afc",
-    "launches_rea": "r_58bcbe624c3d",
-    "dissect_treg": "r_42ed35207a92",
-    "dissect_monid": "r_56ee40b89564",
-    "x_videos": "r_c3a042005341",
     "diff_feed": "r_dbfe5c2ccd96",
     "ssrf_void_0": "r_602b6dd846f3"
   }
