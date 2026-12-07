@@ -1,0 +1,13 @@
+name: apex-platform-genome-radar
+description: Pure external Top 80+ Agent-Native Platform Genome & Viral Launch Radar powered by Causal Bazaar x402.
+startCommand:
+  type: stdio
+  command: python3
+  args:
+    - -m
+    - apex_genome.cli
+    - query
+    - --db
+    - ./genome.sqlite3
+    - --mode
+    - leaderboard

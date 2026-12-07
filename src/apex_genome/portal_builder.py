@@ -1,0 +1,226 @@
+"""Pure-stdlib TG-008 static viral leaderboard portal builder (<50KB, zero CDNs, zero emojis)."""
+
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+from typing import Any
+
+
+def _esc(val: Any) -> str:
+    return html.escape(str(val or ""), quote=True)
+
+
+def build_portal(snapshot: dict[str, Any], out_dir: str | Path) -> dict[str, Any]:
+    out = Path(out_dir).expanduser().resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    snap_path = out / "radar_snapshot.json"
+    snap_path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    stats = snapshot.get("stats") or {}
+    launches = list(snapshot.get("launches") or [])[:15]
+    platforms = list(snapshot.get("platforms") or [])[:25]
+    x_videos = list(snapshot.get("x_videos") or [])[:6]
+
+    launch_cards_html = []
+    for item in launches:
+        arch = _esc(item.get("archetype") or "VERTICAL_AGENT")
+        cost = _esc(item.get("published_cost_proof") or "Pay-per-call")
+        play_badge = '<span class="badge play">Interactive Playground</span>' if item.get("interactive_playground") else ""
+        launch_cards_html.append(
+            f'<article class="card" data-arch="{arch}">'
+            f'<div class="card-top"><span class="badge arch">{arch}</span><span class="cost">{cost}</span></div>'
+            f'<h3><a href="{_esc(item.get("url"))}" target="_blank" rel="noopener">{_esc(item.get("title"))}</a></h3>'
+            f'<p class="meta">{_esc(item.get("platform_name"))} · {_esc(item.get("launch_date") or "2026")}</p>'
+            f'<p class="desc">{_esc((item.get("description") or "")[:160])}</p>'
+            f'<div class="card-foot">{play_badge}<span class="status">{_esc(item.get("verification_status"))}</span></div>'
+            f'</article>'
+        )
+
+    platform_rows_html = []
+    for idx, p in enumerate(platforms, 1):
+        yc = _esc(p.get("yc_batch") or "-")
+        stars = str(p.get("github_stars")) if p.get("github_stars") is not None else "-"
+        llms = "Yes" if p.get("has_llms_txt") else "No"
+        cards_cnt = int(p.get("ambitious_card_count") or 0)
+        score = p.get("signal_score") or 0
+        platform_rows_html.append(
+            f"<tr>"
+            f"<td>{idx}</td>"
+            f'<td><a href="{_esc((p.get("urls") or {}).get("home") or ("https://" + str(p.get("domain"))))}" target="_blank" rel="noopener">{_esc(p.get("name"))}</a> <span class="muted">{_esc(p.get("domain"))}</span></td>'
+            f"<td>{_esc(p.get("category"))}</td>"
+            f"<td>{yc}</td>"
+            f"<td class=\"num\">{cards_cnt}</td>"
+            f"<td class=\"num\">{_esc(stars)}</td>"
+            f"<td>{llms}</td>"
+            f"<td class=\"num strong\">{score}</td>"
+            f"</tr>"
+        )
+
+    video_rows_html = []
+    for v in x_videos:
+        video_rows_html.append(
+            f"<tr>"
+            f"<td>{_esc(v.get('platform_name') or v.get('platform_slug'))}</td>"
+            f'<td><a href="{_esc(v.get("post_url"))}" target="_blank" rel="noopener">{_esc(v.get("title"))}</a></td>'
+            f"<td>{_esc((v.get('hook_3s') or '')[:120])}</td>"
+            f"<td>{_esc((v.get('proof_mechanic') or '')[:100])}</td>"
+            f"<td>{_esc(v.get('visual_format') or '-')}</td>"
+            f"</tr>"
+        )
+
+    html_doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Agent-Native Genome Radar | Live Top 80+ Platform &amp; Launch Intel</title>
+<meta name="description" content="Pure external reverse-engineering radar across Top 80+ revenue-proven Agent-Native platforms, 2nd-order productized launches, and X launch video formulas.">
+<style>
+:root{{--bg:#FBFBF8;--surf:#F3F3EF;--ink:#10110F;--muted:#5E615B;--line:#E4E4DE;--acc:#118453;--acc-bg:#E7F4ED;}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;line-height:1.5;font-size:15px}}
+a{{color:var(--acc);text-decoration:none}}a:hover{{text-decoration:underline}}
+.wrap{{max-width:1120px;margin:0 auto;padding:28px 20px 64px}}
+header{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}}
+.brand{{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)}}
+.nav{{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}}
+.hero{{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:28px}}
+.kicker{{display:inline-block;background:var(--acc-bg);color:var(--acc);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}}
+h1{{margin:0 0 10px;font-size:32px;line-height:1.18;letter-spacing:-.03em}}
+.sub{{color:var(--muted);max-width:740px;margin:0 0 18px}}
+.stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}}
+.stat{{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}}
+.stat .v{{font-size:22px;font-weight:700;color:var(--ink)}}.stat .k{{font-size:12px;color:var(--muted)}}
+.cta-row{{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}}
+.btn{{display:inline-block;background:var(--acc);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;border:none;cursor:pointer}}
+.btn.sec{{background:var(--bg);color:var(--ink);border:1px solid var(--line)}}
+pre.cmd{{background:#10110F;color:#FBFBF8;padding:12px 14px;border-radius:8px;font-size:12px;overflow-x:auto;margin:12px 0 0}}
+section{{margin-top:36px}}
+h2{{font-size:20px;margin:0 0 14px;letter-spacing:-.02em}}
+.filters{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}}
+.fbtn{{background:var(--surf);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:12px;cursor:pointer}}
+.fbtn.active{{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}}
+.card{{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}}
+.card-top{{display:flex;justify-content:space-between;align-items:center;font-size:11px}}
+.badge{{padding:2px 8px;border-radius:4px;font-weight:600;background:var(--surf);color:var(--ink);border:1px solid var(--line)}}
+.badge.arch{{background:var(--acc-bg);color:var(--acc);border-color:transparent}}
+.badge.play{{background:#EEF2FF;color:#3730A3;border-color:transparent}}
+.cost{{font-family:ui-monospace,monospace;font-size:12px;color:var(--acc);font-weight:600}}
+.card h3{{margin:0;font-size:16px;line-height:1.3}}.card .meta{{margin:0;font-size:12px;color:var(--muted)}}.card .desc{{margin:0;font-size:13px;color:var(--ink)}}
+.card-foot{{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}}
+table{{width:100%;border-collapse:collapse;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
+th,td{{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}}
+th{{background:var(--surf);font-weight:600;color:var(--muted);font-size:12px}}
+td.num{{text-align:right;font-family:ui-monospace,monospace}}td.strong{{color:var(--acc);font-weight:700}}
+.muted{{color:var(--muted);font-size:12px}}
+footer{{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}}
+@media(max-width:640px){{h1{{font-size:24px}}table{{display:block;overflow-x:auto}}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Apex Agent-Native Genome Radar</div>
+    <nav class="nav">
+      <a href="#launches">Ambitious Launches</a>
+      <a href="#leaderboard">Top Platforms</a>
+      <a href="#x-formula">X Launch Video Formula</a>
+      <a href="https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live" target="_blank" rel="noopener">Live Bazaar API ($0.05)</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="kicker">Updated {_esc(snapshot.get("generated_at"))} · Pure External High-Signal Radar</span>
+    <h1>Reverse-Engineer the Top Agent-Native Launches Before Everyone Else</h1>
+    <p class="sub">Continuous daily tracking of {int(stats.get("platforms_total") or 0)} revenue-proven Agent-Native platforms and YC25/26 standouts: 2nd-order productized cards, live pricing economics, llms.txt adoption, X viral launch video mechanics, and monotonic cursor delta feeds.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">{int(stats.get("platforms_total") or 0)}</div><div class="k">Apex Platforms Tracked</div></div>
+      <div class="stat"><div class="v">{int(stats.get("platforms_live_http") or 0)}</div><div class="k">Live HTTP Verified</div></div>
+      <div class="stat"><div class="v">{int(stats.get("ambitious_launches_total") or 0)}</div><div class="k">2nd-Order Launches Indexed</div></div>
+      <div class="stat"><div class="v">$0.05 / call</div><div class="k">x402 Full JSON &amp; diff_feed (10% Cache)</div></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live" target="_blank" rel="noopener">Inspect Live Causal Bazaar Card</a>
+      <a class="btn sec" href="./radar_snapshot.json" target="_blank" rel="noopener">Preview JSON Snapshot</a>
+      <button class="btn sec" id="copyCmdBtn" type="button">Copy Agent CLI Call</button>
+    </div>
+    <pre class="cmd" id="cliSnippet">curl -sS -X POST https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live -H "Content-Type: application/json" -d '{{"mode":"diff_feed","since_cursor":0,"limit":20}}'</pre>
+  </section>
+
+  <section id="launches">
+    <h2>Top 15 Productized 2nd-Order Launches</h2>
+    <div class="filters" id="archFilters">
+      <button class="fbtn active" data-filter="ALL">All</button>
+      <button class="fbtn" data-filter="REA_REVERSE">REA Reverse</button>
+      <button class="fbtn" data-filter="VIRAL_MEDIA_CLONE">Media Clone</button>
+      <button class="fbtn" data-filter="GTM_ENRICH_POACH">GTM &amp; Poach</button>
+      <button class="fbtn" data-filter="LIVE_ARENA_BENCH">Live Arena</button>
+      <button class="fbtn" data-filter="DAY0_NEWSJACK">Day-0 Newsjack</button>
+      <button class="fbtn" data-filter="WRITE_RAIL_INFRA">Write Infra</button>
+    </div>
+    <div class="grid" id="launchGrid">
+      {"".join(launch_cards_html)}
+    </div>
+  </section>
+
+  <section id="leaderboard">
+    <h2>Top 25 Platforms by Live Structural Signal</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Platform</th><th>Category</th><th>YC</th><th style="text-align:right">Launches</th><th style="text-align:right">GH Stars</th><th>llms.txt</th><th style="text-align:right">Signal</th></tr>
+      </thead>
+      <tbody>
+        {"".join(platform_rows_html)}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="x-formula">
+    <h2>X Viral Launch Video Persuasion Anatomy</h2>
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>Launch Demo</th><th>0-3s Hook</th><th>Verifiable Cost / Proof</th><th>Visual Format</th></tr>
+      </thead>
+      <tbody>
+        {"".join(video_rows_html)}
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>MIT Open Source · Pure Python Stdlib · Zero Tracking Cookies</span>
+    <span><a href="https://github.com/pjrpjr/apex-platform-genome-radar" target="_blank" rel="noopener">GitHub Repo</a> · <a href="https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live" target="_blank" rel="noopener">x402 Endpoint</a></span>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('#archFilters .fbtn').forEach(btn=>{{
+  btn.addEventListener('click',()=>{{
+    document.querySelectorAll('#archFilters .fbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('#launchGrid .card').forEach(c=>{{
+      c.style.display=(f==='ALL'||c.dataset.arch===f)?'flex':'none';
+    }});
+  }});
+}});
+document.getElementById('copyCmdBtn').addEventListener('click',()=>{{
+  const txt=document.getElementById('cliSnippet').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  document.getElementById('copyCmdBtn').textContent='Copied to Clipboard';
+  setTimeout(()=>{{document.getElementById('copyCmdBtn').textContent='Copy Agent CLI Call';}},1800);
+}});
+</script>
+</body>
+</html>
+"""
+    index_path = out / "index.html"
+    index_path.write_text(html_doc, encoding="utf-8")
+    return {
+        "ok": True,
+        "index_path": str(index_path),
+        "index_bytes": len(html_doc.encode("utf-8")),
+        "snapshot_path": str(snap_path),
+    }

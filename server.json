@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pjrpjr/apex-platform-genome-radar",
+  "description": "Pure external Top 80+ Agent-Native Platform Genome, 2nd-order launch tracker, X video anatomy & monotonic diff_feed.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/mcp/"
+    }
+  ]
+}
