@@ -19,7 +19,7 @@
 
 ```bash
 # 1. Run zero-dependency MCP stdio server locally or via Docker OCI
-docker run -i --rm ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.1
+docker run -i --rm ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.2
 
 # 2. Or invoke live 24x7 US-crawled Causal Bazaar endpoint (Base Mainnet USDC x402, 10% ArchiveCache)
 curl -sS -X POST https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live \
