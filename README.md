@@ -35,7 +35,7 @@ python3 -W error::ResourceWarning -m unittest discover -s tests -v
 
 ## Glama MCP Server & Inspector
 
-Inspect tools, live schemas, and community benchmarks on Glama: [https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar](https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar).
+Inspect tools, live schemas, quality score, and test interactively using [MCP Inspector](https://glama.ai/mcp/inspector) via our Glama listing: [https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar](https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar).
 
 ## License
 

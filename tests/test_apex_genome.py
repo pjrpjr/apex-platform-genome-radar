@@ -56,6 +56,7 @@ class TestApexGenome(unittest.TestCase):
 
             def _mock_sib(card_id: str, inputs: dict) -> dict:
                 if card_id == "us_zero_ram_web_markdown_fetch_live":
+                    self.assertLessEqual(set(inputs.keys()), {"url", "max_chars", "timeout"})
                     return {
                         "ok": True, "http_status": 200, "final_url": inputs["url"],
                         "title": "CF Protected Site", "meta_description": "Live playground without signup.",

@@ -1,19 +1,19 @@
 {
   "card_id": "apex-platform-genome-radar",
-  "version": "1.5.0",
+  "version": "1.5.2",
   "title": "Apex Agent-Native Platform Genome & Viral Launch Radar (Top 116 S/A/B Purified)",
   "scale": "organ",
   "layer": "L2_sovereign_organism",
   "tier": "curated",
   "mother": "singularity-cmd",
-  "spec_ref": "SPEC-007",
+  "spec_ref": "SPEC-006",
   "bazaar_card_id": "apex_platform_genome_radar_live",
   "hand_id": "h_apex_platform_genome_radar_v1",
   "seller_owner_id": "p2p_9c0d3f3e50ff",
   "price_micros": 50000,
   "status": "ACTIVE",
   "external_stranger_usd": 0.0,
-  "stats_live": {
+  "stats_snapshot": {
     "platforms_total": 116,
     "platforms_live_http": 115,
     "ambitious_launches_total": 1286,
@@ -27,18 +27,37 @@
     "release_tag": "v1.5.2",
     "portal_url": "https://pjrpjr.github.io/apex-platform-genome-radar/",
     "causal_bazaar_cards": "https://github.com/pjrpjr/causal-bazaar-cards",
-    "causal_bazaar_cards_commit": "dd04982"
+    "causal_bazaar_cards_commit": "ae3d33e",
+    "oci_image": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.2"
   },
   "live_endpoints": {
     "bazaar_card": "https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live",
-    "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live"
+    "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live",
+    "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.2",
+    "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar"
   },
+  "used_cards": [
+    "us_zero_ram_web_markdown_fetch_live",
+    "bazaar_intel_ad_social_waterfall_live"
+  ],
+  "external_distribution_prs": [
+    "https://github.com/punkpeye/awesome-mcp-servers/pull/22135",
+    "https://github.com/TensorBlock/awesome-mcp-servers/pull/8470",
+    "https://github.com/paidmcp/directory/pull/55",
+    "https://github.com/mcpHQ/awesome-mcp-servers/pull/1354",
+    "https://github.com/Sagargupta16/awesome-mcp-servers/pull/810",
+    "https://github.com/Albertchamberlain/Awesome-MCP/pull/229",
+    "https://github.com/yzfly/Awesome-MCP-ZH/pull/1380",
+    "https://github.com/rolandfarkasCOM/awesome-agentic-web/pull/6"
+  ],
   "verified_receipts": {
+    "v152_launches_stier": "r_f15e0034d9a4",
+    "v152_dissect_firecrawl": "r_638adcc23f56",
+    "v152_dissect_lovable_social_pain": "r_727adbe97ee1",
+    "v152_ssrf_void_0": "r_b1b7cca3b75d",
     "v15_launches_stier": "r_a8659da0ed8e",
     "v15_x_videos": "r_b347d074c553",
     "leaderboard_cold": "r_4994445ffe5e",
-    "leaderboard_warm_10pct": "r_2b5199d08afc",
-    "diff_feed": "r_dbfe5c2ccd96",
-    "ssrf_void_0": "r_602b6dd846f3"
+    "leaderboard_warm_10pct": "r_2b5199d08afc"
   }
 }
