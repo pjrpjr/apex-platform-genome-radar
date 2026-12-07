@@ -28,13 +28,19 @@ def build_portal(snapshot: dict[str, Any], out_dir: str | Path) -> dict[str, Any
         arch = _esc(item.get("archetype") or "VERTICAL_AGENT")
         cost = _esc(item.get("published_cost_proof") or "Pay-per-call")
         play_badge = '<span class="badge play">Interactive Playground</span>' if item.get("interactive_playground") else ""
+        launch_url = _esc(item.get("url"))
+        launch_title = _esc(item.get("title"))
+        launch_plat = _esc(item.get("platform_name"))
+        launch_dt = _esc(item.get("launch_date") or "2026")
+        launch_desc = _esc((item.get("description") or "")[:160])
+        launch_status = _esc(item.get("verification_status"))
         launch_cards_html.append(
             f'<article class="card" data-arch="{arch}">'
             f'<div class="card-top"><span class="badge arch">{arch}</span><span class="cost">{cost}</span></div>'
-            f'<h3><a href="{_esc(item.get("url"))}" target="_blank" rel="noopener">{_esc(item.get("title"))}</a></h3>'
-            f'<p class="meta">{_esc(item.get("platform_name"))} · {_esc(item.get("launch_date") or "2026")}</p>'
-            f'<p class="desc">{_esc((item.get("description") or "")[:160])}</p>'
-            f'<div class="card-foot">{play_badge}<span class="status">{_esc(item.get("verification_status"))}</span></div>'
+            f'<h3><a href="{launch_url}" target="_blank" rel="noopener">{launch_title}</a></h3>'
+            f'<p class="meta">{launch_plat} · {launch_dt}</p>'
+            f'<p class="desc">{launch_desc}</p>'
+            f'<div class="card-foot">{play_badge}<span class="status">{launch_status}</span></div>'
             f'</article>'
         )
 
@@ -45,30 +51,42 @@ def build_portal(snapshot: dict[str, Any], out_dir: str | Path) -> dict[str, Any
         llms = "Yes" if p.get("has_llms_txt") else "No"
         cards_cnt = int(p.get("ambitious_card_count") or 0)
         score = p.get("signal_score") or 0
+        home_href = _esc((p.get("urls") or {}).get("home") or ("https://" + str(p.get("domain"))))
+        p_name = _esc(p.get("name"))
+        p_dom = _esc(p.get("domain"))
+        p_cat = _esc(p.get("category"))
         platform_rows_html.append(
             f"<tr>"
             f"<td>{idx}</td>"
-            f'<td><a href="{_esc((p.get("urls") or {}).get("home") or ("https://" + str(p.get("domain"))))}" target="_blank" rel="noopener">{_esc(p.get("name"))}</a> <span class="muted">{_esc(p.get("domain"))}</span></td>'
-            f"<td>{_esc(p.get("category"))}</td>"
+            f'<td><a href="{home_href}" target="_blank" rel="noopener">{p_name}</a> <span class="muted">{p_dom}</span></td>'
+            f"<td>{p_cat}</td>"
             f"<td>{yc}</td>"
-            f"<td class=\"num\">{cards_cnt}</td>"
-            f"<td class=\"num\">{_esc(stars)}</td>"
+            f'<td class="num">{cards_cnt}</td>'
+            f'<td class="num">{_esc(stars)}</td>'
             f"<td>{llms}</td>"
-            f"<td class=\"num strong\">{score}</td>"
+            f'<td class="num strong">{score}</td>'
             f"</tr>"
         )
 
     video_rows_html = []
     for v in x_videos:
+        v_plat = _esc(v.get("platform_name") or v.get("platform_slug"))
+        v_url = _esc(v.get("post_url"))
+        v_title = _esc(v.get("title"))
+        v_hook = _esc((v.get("hook_3s") or "")[:120])
+        v_proof = _esc((v.get("proof_mechanic") or "")[:100])
+        v_fmt = _esc(v.get("visual_format") or "-")
         video_rows_html.append(
             f"<tr>"
-            f"<td>{_esc(v.get('platform_name') or v.get('platform_slug'))}</td>"
-            f'<td><a href="{_esc(v.get("post_url"))}" target="_blank" rel="noopener">{_esc(v.get("title"))}</a></td>'
-            f"<td>{_esc((v.get('hook_3s') or '')[:120])}</td>"
-            f"<td>{_esc((v.get('proof_mechanic') or '')[:100])}</td>"
-            f"<td>{_esc(v.get('visual_format') or '-')}</td>"
+            f"<td>{v_plat}</td>"
+            f'<td><a href="{v_url}" target="_blank" rel="noopener">{v_title}</a></td>'
+            f"<td>{v_hook}</td>"
+            f"<td>{v_proof}</td>"
+            f"<td>{v_fmt}</td>"
             f"</tr>"
         )
+
+    gen_at = _esc(snapshot.get("generated_at"))
 
     html_doc = f"""<!doctype html>
 <html lang="en">
@@ -133,7 +151,7 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-s
   </header>
 
   <section class="hero">
-    <span class="kicker">Updated {_esc(snapshot.get("generated_at"))} · Pure External High-Signal Radar</span>
+    <span class="kicker">Updated {gen_at} · Pure External High-Signal Radar</span>
     <h1>Reverse-Engineer the Top Agent-Native Launches Before Everyone Else</h1>
     <p class="sub">Continuous daily tracking of {int(stats.get("platforms_total") or 0)} revenue-proven Agent-Native platforms and YC25/26 standouts: 2nd-order productized cards, live pricing economics, llms.txt adoption, X viral launch video mechanics, and monotonic cursor delta feeds.</p>
     <div class="stats">
