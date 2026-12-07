@@ -1,19 +1,23 @@
-# `apex-platform-genome-radar` (`SPEC-006` · `v1.5.2` · `HUNTING_ACTIVE`)
+# `apex-platform-genome-radar` (`SPEC-006` · `v1.5.3` · `HUNTING_ACTIVE`)
 
 - **Sovereign Living Card**: `apex-platform-genome-radar` ([`f66df637`](conversation://f66df637-8d48-4f0e-8a76-4537d1cd8636), `organ` / `L2_sovereign_organism` / `curated`, mother: `singularity-cmd`)
 - **Independent Red-Team Verdict**: **`HUNTING`** (`HUNTING_ACTIVE`) · `S2_TECH_PASS` | `S3_HUNTING_0_USD` (`active_slots=0`)
-- **Live Bazaar Card (`$0.05` x402 Base Mainnet USDC · `10%` ArchiveCache · `$0` fake-200/SSRF void)**: https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live
-- **x402 Invocation Endpoint (`HTTP 402` x402 v2 Base Mainnet USDC)**: https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live
-- **Public MIT Repository (`v1.5.2`)**: https://github.com/pjrpjr/apex-platform-genome-radar
-- **Official MCP Registry (`v1.5.2`)**: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.2
-- **Glama MCP Listing**: https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar
+- **Hosted Remote MCP (Streamable HTTP · Claude / Cursor / ChatGPT)**: `https://bazaar.fastmesh.dev/x402/cards/apex_platform_genome_radar_live/mcp` (responds `HTTP 200` to `initialize` + `tools/list`)
+- **Dual-Rail Payment Funnel**:
+  - **Crypto Rail (`$0.05` Base Mainnet USDC x402 v2)**: https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live (`10%` ArchiveCache, `$0` fake-200/SSRF void)
+  - **Fiat Card / Creem / Stripe Top-Up (`$5+`)**: https://bazaar.fastmesh.dev/wallet (`https://bazaar.fastmesh.dev/x402/catalog` curated 50-item feed)
+  - **Bazaar Card**: https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live
+- **Public MIT Repository & Release (`v1.5.3`)**: https://github.com/pjrpjr/apex-platform-genome-radar/releases/tag/v1.5.3
+- **Official MCP Registry (`v1.5.3`)**: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.3
+- **Glama Server & Remote Connector**:
+  - Server: https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar
+  - Connector: https://glama.ai/mcp/connectors/io.github.pjrpjr/apex-platform-genome-radar (`badges/score.svg` HTTP 200)
 - **`mcpservers.org` (`wong2/awesome-mcp-servers`)**: Submitted cleanly to review queue (`https://mcpservers.org/submit`)
-- **Multi-arch OCI Container**: `ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.2`
-- **Public TG-008 Viral Portal**: https://pjrpjr.github.io/apex-platform-genome-radar/ (`32,821 B < 50 KB`, 0 CDNs, 0 raw emojis)
-- **Sibling Causal Bazaar Composition (`used_cards`)**:
-  - `us_zero_ram_web_markdown_fetch_live` (failover on fake-200/403 URLs; input schema aligned in `causal-bazaar-cards` PR `#22` `ae3d33e`)
-  - `bazaar_intel_ad_social_waterfall_live` (live social pain & HN/signal enrichment inside `dissect` with `include_social_pain=true`, verified in receipt `r_727adbe97ee1`)
-- **External Directory Distribution PRs Submitted (10 Open GitHub PRs + `mcpservers.org`)**:
+- **Multi-arch OCI Container**: `ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.3`
+- **Public TG-008 Viral Portal**: https://pjrpjr.github.io/apex-platform-genome-radar/ (`33,609 B < 50 KB`, 0 CDNs, 0 raw emojis, live `/wallet` + Glama Connector backlink)
+- **External Directory Distribution PRs Submitted (12 Open GitHub PRs + `mcpservers.org` + Glama)**:
+  - `https://github.com/punkpeye/awesome-remote-mcp-servers/pull/7528` (`labels: endpoint-ok, has-connector`)
+  - `https://github.com/jaw9c/awesome-remote-mcp-servers/pull/3561`
   - `https://github.com/xpaysh/awesome-x402/pull/2534`
   - `https://github.com/punkpeye/awesome-mcp-servers/pull/22135`
   - `https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1221`
@@ -24,4 +28,4 @@
   - `https://github.com/Albertchamberlain/Awesome-MCP/pull/229`
   - `https://github.com/yzfly/Awesome-MCP-ZH/pull/1380`
   - `https://github.com/rolandfarkasCOM/awesome-agentic-web/pull/6`
-- **Honest External Accounting (`Rule 3.2`)**: `S3` external stranger cash settled = `$0.00` (hunting loop live 24x7; ready to advance to `S3_STRANGER_CASH` upon first external Base USDC settlement).
+- **Honest External Accounting (`Rule 3.2`)**: `S3` external stranger cash settled = `$0.00` (dual-rail crypto/Creem funnel live 24x7; ready to advance to `S3_STRANGER_CASH` upon first stranger USD/USDC settlement).

@@ -1,6 +1,6 @@
 {
   "card_id": "apex-platform-genome-radar",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "title": "Apex Agent-Native Platform Genome & Viral Launch Radar (Top 116 S/A/B Purified)",
   "scale": "organ",
   "layer": "L2_sovereign_organism",
@@ -27,18 +27,21 @@
   },
   "repos": {
     "public_mit": "https://github.com/pjrpjr/apex-platform-genome-radar",
-    "release_tag": "v1.5.2",
+    "release_tag": "v1.5.3",
     "portal_url": "https://pjrpjr.github.io/apex-platform-genome-radar/",
     "causal_bazaar_cards": "https://github.com/pjrpjr/causal-bazaar-cards",
     "causal_bazaar_cards_commit": "ae3d33e",
-    "oci_image": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.2"
+    "oci_image": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.3"
   },
   "live_endpoints": {
     "bazaar_card": "https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live",
+    "remote_mcp_streamable_http": "https://bazaar.fastmesh.dev/x402/cards/apex_platform_genome_radar_live/mcp",
     "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live",
+    "bazaar_wallet_creem_stripe": "https://bazaar.fastmesh.dev/wallet",
     "bazaar_x402_catalog": "https://bazaar.fastmesh.dev/x402/catalog",
-    "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.2",
-    "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar",
+    "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.3",
+    "glama_server": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar",
+    "glama_connector": "https://glama.ai/mcp/connectors/io.github.pjrpjr/apex-platform-genome-radar",
     "mcpservers_org_submit": "submitted_free_queue"
   },
   "used_cards": [
@@ -46,6 +49,8 @@
     "bazaar_intel_ad_social_waterfall_live"
   ],
   "external_distribution_prs": [
+    "https://github.com/punkpeye/awesome-remote-mcp-servers/pull/7528",
+    "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/3561",
     "https://github.com/xpaysh/awesome-x402/pull/2534",
     "https://github.com/punkpeye/awesome-mcp-servers/pull/22135",
     "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1221",
