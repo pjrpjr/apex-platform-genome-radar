@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apex-platform-genome"
-version = "1.5.2"
+version = "1.5.3"
 description = "Pure external high-signal reverse-engineering radar across Top 115+ revenue-proven Agent-Native platforms and YC25/26 winners."
 readme = "README.md"
 license = {text = "MIT"}

@@ -3,7 +3,7 @@
   "name": "io.github.pjrpjr/apex-platform-genome-radar",
   "title": "Apex Platform Genome Radar",
   "description": "Top 116 Agent-Native Platform Genome, S/A/B launch tracker, X video hooks & diff_feed (Base x402).",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "websiteUrl": "https://pjrpjr.github.io/apex-platform-genome-radar/",
   "repository": {
     "url": "https://github.com/pjrpjr/apex-platform-genome-radar",
@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.2",
+      "identifier": "ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.3",
       "transport": {
         "type": "stdio"
       }
@@ -22,7 +22,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://bazaar.fastmesh.dev/mcp"
+      "url": "https://bazaar.fastmesh.dev/x402/cards/apex_platform_genome_radar_live/mcp"
     }
   ],
   "_meta": {
@@ -46,7 +46,11 @@
         "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live"
       ],
       "live_portal": "https://pjrpjr.github.io/apex-platform-genome-radar/",
-      "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar"
+      "remote_mcp_url": "https://bazaar.fastmesh.dev/x402/cards/apex_platform_genome_radar_live/mcp",
+      "wallet_checkout_url": "https://bazaar.fastmesh.dev/wallet",
+      "x402_catalog_url": "https://bazaar.fastmesh.dev/x402/catalog",
+      "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar",
+      "glama_connector": "https://glama.ai/mcp/connectors/io.github.pjrpjr/apex-platform-genome-radar"
     }
   }
 }

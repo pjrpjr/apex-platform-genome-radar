@@ -201,6 +201,9 @@ class TestApexGenome(unittest.TestCase):
             emoji_re = re.compile(r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
             self.assertIsNone(emoji_re.search(html_text), "TG-008 forbids raw emojis in HTML")
             self.assertIn("S-Tier", html_text)
+            self.assertIn("https://bazaar.fastmesh.dev/wallet", html_text)
+            self.assertIn("https://glama.ai/mcp/connectors/io.github.pjrpjr/apex-platform-genome-radar", html_text)
+            self.assertIn("https://bazaar.fastmesh.dev/x402/cards/apex_platform_genome_radar_live/mcp", html_text)
             self.assertEqual(classify_archetype("https://monid.ai/hypit", "Clone viral", ""), "VIRAL_MEDIA_CLONE")
 
     def test_mcp_server_dispatch_and_snapshot_bootstrap(self) -> None:
