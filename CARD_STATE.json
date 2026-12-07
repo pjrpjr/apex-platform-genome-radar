@@ -24,7 +24,7 @@
   },
   "repos": {
     "public_mit": "https://github.com/pjrpjr/apex-platform-genome-radar",
-    "release_tag": "v1.5.0",
+    "release_tag": "v1.5.1",
     "portal_url": "https://pjrpjr.github.io/apex-platform-genome-radar/",
     "causal_bazaar_cards": "https://github.com/pjrpjr/causal-bazaar-cards",
     "causal_bazaar_cards_commit": "dd04982"
