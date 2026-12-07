@@ -11,7 +11,10 @@
   "hand_id": "h_apex_platform_genome_radar_v1",
   "seller_owner_id": "p2p_9c0d3f3e50ff",
   "price_micros": 50000,
-  "status": "ACTIVE",
+  "status": "HUNTING",
+  "graduation_status": "HUNTING_ACTIVE",
+  "s2_tech_badge": "S2_TECH_PASS",
+  "s3_cash_badge": "S3_HUNTING_0_USD",
   "external_stranger_usd": 0.0,
   "stats_snapshot": {
     "platforms_total": 116,
@@ -33,15 +36,19 @@
   "live_endpoints": {
     "bazaar_card": "https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live",
     "x402_use": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live",
+    "bazaar_x402_catalog": "https://bazaar.fastmesh.dev/x402/catalog",
     "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fapex-platform-genome-radar/versions/1.5.2",
-    "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar"
+    "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/apex-platform-genome-radar",
+    "mcpservers_org_submit": "submitted_free_queue"
   },
   "used_cards": [
     "us_zero_ram_web_markdown_fetch_live",
     "bazaar_intel_ad_social_waterfall_live"
   ],
   "external_distribution_prs": [
+    "https://github.com/xpaysh/awesome-x402/pull/2534",
     "https://github.com/punkpeye/awesome-mcp-servers/pull/22135",
+    "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1221",
     "https://github.com/TensorBlock/awesome-mcp-servers/pull/8470",
     "https://github.com/paidmcp/directory/pull/55",
     "https://github.com/mcpHQ/awesome-mcp-servers/pull/1354",
@@ -51,13 +58,12 @@
     "https://github.com/rolandfarkasCOM/awesome-agentic-web/pull/6"
   ],
   "verified_receipts": {
+    "v152_post_pr22_leaderboard": "r_b76994f0dff3",
     "v152_launches_stier": "r_f15e0034d9a4",
     "v152_dissect_firecrawl": "r_638adcc23f56",
     "v152_dissect_lovable_social_pain": "r_727adbe97ee1",
     "v152_ssrf_void_0": "r_b1b7cca3b75d",
     "v15_launches_stier": "r_a8659da0ed8e",
-    "v15_x_videos": "r_b347d074c553",
-    "leaderboard_cold": "r_4994445ffe5e",
-    "leaderboard_warm_10pct": "r_2b5199d08afc"
+    "v15_x_videos": "r_b347d074c553"
   }
 }
