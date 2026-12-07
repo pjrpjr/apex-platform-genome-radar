@@ -1,4 +1,4 @@
-"""Pure-stdlib TG-008 static viral leaderboard portal builder (<50KB, zero CDNs, zero emojis)."""
+"""Pure-stdlib TG-008 static viral leaderboard portal builder (<50KB, zero CDNs, zero emojis, py3.10+ clean)."""
 
 from __future__ import annotations
 
@@ -19,27 +19,30 @@ def build_portal(snapshot: dict[str, Any], out_dir: str | Path) -> dict[str, Any
     snap_path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False), encoding="utf-8")
 
     stats = snapshot.get("stats") or {}
-    launches = list(snapshot.get("launches") or [])[:15]
+    launches = list(snapshot.get("launches") or [])[:20]
     platforms = list(snapshot.get("platforms") or [])[:25]
-    x_videos = list(snapshot.get("x_videos") or [])[:6]
+    x_videos = list(snapshot.get("x_videos") or [])[:8]
 
     launch_cards_html = []
     for item in launches:
         arch = _esc(item.get("archetype") or "VERTICAL_AGENT")
-        cost = _esc(item.get("published_cost_proof") or "Pay-per-call")
+        tier = _esc(item.get("ambition_tier") or "B")
+        score = int(item.get("ambition_score") or 50)
+        cost = _esc(item.get("legacy_cost_displaced") or item.get("published_cost_proof") or "Pay-per-outcome")
         play_badge = '<span class="badge play">Interactive Playground</span>' if item.get("interactive_playground") else ""
         launch_url = _esc(item.get("url"))
         launch_title = _esc(item.get("title"))
         launch_plat = _esc(item.get("platform_name"))
         launch_dt = _esc(item.get("launch_date") or "2026")
-        launch_desc = _esc((item.get("description") or "")[:160])
+        launch_formula = _esc(item.get("causal_formula") or (item.get("description") or "")[:140])
         launch_status = _esc(item.get("verification_status"))
+        tier_cls = "tier-s" if tier == "S" else ("tier-a" if tier == "A" else "")
         launch_cards_html.append(
-            f'<article class="card" data-arch="{arch}">'
-            f'<div class="card-top"><span class="badge arch">{arch}</span><span class="cost">{cost}</span></div>'
+            f'<article class="card" data-arch="{arch}" data-tier="{tier}">'
+            f'<div class="card-top"><span class="badge {tier_cls}">{tier}-Tier ({score})</span><span class="badge arch">{arch}</span></div>'
             f'<h3><a href="{launch_url}" target="_blank" rel="noopener">{launch_title}</a></h3>'
-            f'<p class="meta">{launch_plat} · {launch_dt}</p>'
-            f'<p class="desc">{launch_desc}</p>'
+            f'<p class="meta">{launch_plat} · {launch_dt} · <span class="cost">{cost}</span></p>'
+            f'<p class="desc">{launch_formula}</p>'
             f'<div class="card-foot">{play_badge}<span class="status">{launch_status}</span></div>'
             f'</article>'
         )
@@ -87,14 +90,18 @@ def build_portal(snapshot: dict[str, Any], out_dir: str | Path) -> dict[str, Any
         )
 
     gen_at = _esc(snapshot.get("generated_at"))
+    p_tot = int(stats.get("platforms_total") or 0)
+    p_live = int(stats.get("platforms_live_http") or 0)
+    s_tot = int(stats.get("s_tier_launches") or 0)
+    l_tot = int(stats.get("ambitious_launches_total") or 0)
 
     html_doc = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apex Agent-Native Genome Radar | Live Top 80+ Platform &amp; Launch Intel</title>
-<meta name="description" content="Pure external reverse-engineering radar across Top 80+ revenue-proven Agent-Native platforms, 2nd-order productized launches, and X launch video formulas.">
+<title>Apex Agent-Native Genome Radar | S-Tier Launches &amp; Top 115+ Platforms</title>
+<meta name="description" content="Purified S/A/B reverse-engineering radar across Top 115+ revenue-proven Agent-Native platforms, 2nd-order outcome cards, and X launch video formulas.">
 <style>
 :root{{--bg:#FBFBF8;--surf:#F3F3EF;--ink:#10110F;--muted:#5E615B;--line:#E4E4DE;--acc:#118453;--acc-bg:#E7F4ED;}}
 *{{box-sizing:border-box}}
@@ -122,8 +129,10 @@ h2{{font-size:20px;margin:0 0 14px;letter-spacing:-.02em}}
 .fbtn.active{{background:var(--acc);color:#fff;border-color:var(--acc)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}}
 .card{{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}}
-.card-top{{display:flex;justify-content:space-between;align-items:center;font-size:11px}}
+.card-top{{display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px}}
 .badge{{padding:2px 8px;border-radius:4px;font-weight:600;background:var(--surf);color:var(--ink);border:1px solid var(--line)}}
+.badge.tier-s{{background:#10110F;color:#FBFBF8;border-color:#10110F}}
+.badge.tier-a{{background:var(--acc-bg);color:var(--acc);border-color:transparent}}
 .badge.arch{{background:var(--acc-bg);color:var(--acc);border-color:transparent}}
 .badge.play{{background:#EEF2FF;color:#3730A3;border-color:transparent}}
 .cost{{font-family:ui-monospace,monospace;font-size:12px;color:var(--acc);font-weight:600}}
@@ -141,9 +150,9 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-s
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">Apex Agent-Native Genome Radar</div>
+    <div class="brand">Apex Agent-Native Genome Radar v1.5</div>
     <nav class="nav">
-      <a href="#launches">Ambitious Launches</a>
+      <a href="#launches">S-Tier Launches</a>
       <a href="#leaderboard">Top Platforms</a>
       <a href="#x-formula">X Launch Video Formula</a>
       <a href="https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live" target="_blank" rel="noopener">Live Bazaar API ($0.05)</a>
@@ -151,32 +160,31 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-s
   </header>
 
   <section class="hero">
-    <span class="kicker">Updated {gen_at} · Pure External High-Signal Radar</span>
+    <span class="kicker">Updated {gen_at} · v1.5 Purified S/A/B Ambition Scoring</span>
     <h1>Reverse-Engineer the Top Agent-Native Launches Before Everyone Else</h1>
-    <p class="sub">Continuous daily tracking of {int(stats.get("platforms_total") or 0)} revenue-proven Agent-Native platforms and YC25/26 standouts: 2nd-order productized cards, live pricing economics, llms.txt adoption, X viral launch video mechanics, and monotonic cursor delta feeds.</p>
+    <p class="sub">Zero-noise daily tracking across {p_tot} revenue-proven Agent-Native platforms and YC25/26 winners: 2nd-order productized outcome blackboxes, legacy SaaS price displacement, interactive playgrounds, and monotonic cursor diff_feed.</p>
     <div class="stats">
-      <div class="stat"><div class="v">{int(stats.get("platforms_total") or 0)}</div><div class="k">Apex Platforms Tracked</div></div>
-      <div class="stat"><div class="v">{int(stats.get("platforms_live_http") or 0)}</div><div class="k">Live HTTP Verified</div></div>
-      <div class="stat"><div class="v">{int(stats.get("ambitious_launches_total") or 0)}</div><div class="k">2nd-Order Launches Indexed</div></div>
+      <div class="stat"><div class="v">{p_tot} ({p_live} live)</div><div class="k">Apex Platforms Verified</div></div>
+      <div class="stat"><div class="v">{s_tot} S-Tier</div><div class="k">Out of {l_tot} Purified Launches</div></div>
       <div class="stat"><div class="v">$0.05 / call</div><div class="k">x402 Full JSON &amp; diff_feed (10% Cache)</div></div>
     </div>
     <div class="cta-row">
       <a class="btn" href="https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live" target="_blank" rel="noopener">Inspect Live Causal Bazaar Card</a>
       <a class="btn sec" href="./radar_snapshot.json" target="_blank" rel="noopener">Preview JSON Snapshot</a>
-      <button class="btn sec" id="copyCmdBtn" type="button">Copy Agent CLI Call</button>
+      <button class="btn sec" id="copyCmdBtn" type="button">Copy S-Tier API Call</button>
     </div>
-    <pre class="cmd" id="cliSnippet">curl -sS -X POST https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live -H "Content-Type: application/json" -d '{{"mode":"diff_feed","since_cursor":0,"limit":20}}'</pre>
+    <pre class="cmd" id="cliSnippet">curl -sS -X POST https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live -H "Content-Type: application/json" -d '{{"mode":"launches","min_tier":"S","limit":25}}'</pre>
   </section>
 
   <section id="launches">
-    <h2>Top 15 Productized 2nd-Order Launches</h2>
+    <h2>Top 20 Purified S/A-Tier Ambitious Cards</h2>
     <div class="filters" id="archFilters">
       <button class="fbtn active" data-filter="ALL">All</button>
+      <button class="fbtn" data-filter="TIER_S">S-Tier Only</button>
       <button class="fbtn" data-filter="REA_REVERSE">REA Reverse</button>
       <button class="fbtn" data-filter="VIRAL_MEDIA_CLONE">Media Clone</button>
       <button class="fbtn" data-filter="GTM_ENRICH_POACH">GTM &amp; Poach</button>
       <button class="fbtn" data-filter="LIVE_ARENA_BENCH">Live Arena</button>
-      <button class="fbtn" data-filter="DAY0_NEWSJACK">Day-0 Newsjack</button>
       <button class="fbtn" data-filter="WRITE_RAIL_INFRA">Write Infra</button>
     </div>
     <div class="grid" id="launchGrid">
@@ -197,7 +205,7 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-s
   </section>
 
   <section id="x-formula">
-    <h2>X Viral Launch Video Persuasion Anatomy</h2>
+    <h2>Deduplicated Launch Video &amp; Showcase Anatomy</h2>
     <table>
       <thead>
         <tr><th>Platform</th><th>Launch Demo</th><th>0-3s Hook</th><th>Verifiable Cost / Proof</th><th>Visual Format</th></tr>
@@ -220,7 +228,8 @@ document.querySelectorAll('#archFilters .fbtn').forEach(btn=>{{
     btn.classList.add('active');
     const f=btn.dataset.filter;
     document.querySelectorAll('#launchGrid .card').forEach(c=>{{
-      c.style.display=(f==='ALL'||c.dataset.arch===f)?'flex':'none';
+      const show=(f==='ALL')||(f==='TIER_S'&&c.dataset.tier==='S')||(c.dataset.arch===f);
+      c.style.display=show?'flex':'none';
     }});
   }});
 }});
@@ -228,7 +237,7 @@ document.getElementById('copyCmdBtn').addEventListener('click',()=>{{
   const txt=document.getElementById('cliSnippet').textContent;
   if(navigator.clipboard)navigator.clipboard.writeText(txt);
   document.getElementById('copyCmdBtn').textContent='Copied to Clipboard';
-  setTimeout(()=>{{document.getElementById('copyCmdBtn').textContent='Copy Agent CLI Call';}},1800);
+  setTimeout(()=>{{document.getElementById('copyCmdBtn').textContent='Copy S-Tier API Call';}},1800);
 }});
 </script>
 </body>

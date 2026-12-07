@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apex-platform-genome"
-version = "1.0.0"
-description = "Pure external high-signal reverse-engineering radar across Top 70+ revenue-proven Agent-Native platforms and YC25/26 winners."
+version = "1.5.0"
+description = "Pure external high-signal reverse-engineering radar across Top 115+ revenue-proven Agent-Native platforms and YC25/26 winners."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -13,6 +13,7 @@ dependencies = []
 
 [project.scripts]
 apex-genome = "apex_genome.cli:main"
+apex-genome-mcp = "apex_genome.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,4 +1,4 @@
-"""CLI entrypoint for crawl, query, snapshot export, and portal generation."""
+"""CLI entrypoint for crawl, query, snapshot export, portal generation, and MCP stdio server."""
 
 from __future__ import annotations
 
@@ -8,13 +8,15 @@ from pathlib import Path
 
 from .crawler import DEFAULT_SEED_PATH, run_batch_crawl, seed_only_bootstrap
 from .engine import query_genome
+from .mcp_server import MCP_PROTOCOL_VERSION, TOOLS, serve_mcp_stdio
 from .portal_builder import build_portal
 from .store import GenomeStore
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Apex Agent-Native Platform Genome Radar CLI")
-    sub = parser.add_subparsers(dest="cmd", required=True)
+    parser = argparse.ArgumentParser(description="Apex Agent-Native Platform Genome Radar CLI & MCP")
+    parser.add_argument("--list-tools", action="store_true", help="Print MCP tools discovery JSON and exit")
+    sub = parser.add_subparsers(dest="cmd")
 
     p_crawl = sub.add_parser("crawl", help="Run live US-direct batch crawl into SQLite WAL")
     p_crawl.add_argument("--db", required=True)
@@ -30,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     p_query.add_argument("--target", default="")
     p_query.add_argument("--category", default="")
     p_query.add_argument("--archetype", default="")
+    p_query.add_argument("--min-tier", default="")
+    p_query.add_argument("--sort", default="ambition", choices=["ambition", "recent"])
     p_query.add_argument("--since-cursor", type=int, default=0)
     p_query.add_argument("--limit", type=int, default=20)
     p_query.add_argument("--yc-only", action="store_true")
@@ -40,7 +44,20 @@ def main(argv: list[str] | None = None) -> int:
     p_portal.add_argument("--snapshot", default="")
     p_portal.add_argument("--out-dir", required=True)
 
+    p_mcp = sub.add_parser("serve-mcp", help="Run zero-dependency JSON-RPC 2.0 stdio MCP server")
+    p_mcp.add_argument("--db", default="")
+
     args = parser.parse_args(argv)
+    if args.list_tools:
+        print(json.dumps({"protocolVersion": MCP_PROTOCOL_VERSION, "tools": TOOLS}, indent=2))
+        return 0
+    if not args.cmd:
+        parser.print_help()
+        return 0
+
+    if args.cmd == "serve-mcp":
+        return serve_mcp_stdio(db_path=args.db or None)
+
     if args.cmd == "crawl":
         if args.offline_seed_only:
             res = {"ok": True, "stats": seed_only_bootstrap(args.db, args.seed)}
@@ -62,6 +79,10 @@ def main(argv: list[str] | None = None) -> int:
             payload["category"] = args.category
         if args.archetype:
             payload["archetype"] = args.archetype
+        if args.min_tier:
+            payload["min_tier"] = args.min_tier
+        if args.sort:
+            payload["sort"] = args.sort
         if args.mode == "diff_feed":
             payload["since_cursor"] = args.since_cursor
         if args.yc_only:

@@ -2,20 +2,12 @@
 
 - **Sovereign Living Card**: `apex-platform-genome-radar` (`organ` / `L2_sovereign_organism` / `curated`, mother: `singularity-cmd`)
 - **Live Bazaar Card**: `https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live` (`hand_id: h_apex_platform_genome_radar_v1`, `price_micros: 50000` / `$0.05`, `status_tag=proven`, non-founder seller seat `p2p_9c0d3f3e50ff`)
+- **Recursive Hypergraph Dependencies (`used_cards`)**: `us_zero_ram_web_markdown_fetch_live` (WAF/403 failover on on-demand dissect) + `bazaar_intel_ad_social_waterfall_live` (live HN/GitHub/Bluesky pain signals)
 - **x402 Base Mainnet USDC Endpoint**: `https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live` (HTTP 402 verified -> `payTo: 0x3A12566500467fa34987BB54791E450680Aa4d7B`)
-- **Public MIT Repository**: `https://github.com/pjrpjr/apex-platform-genome-radar` (`v1.0.0`)
-- **Public TG-008 Viral Portal**: `https://pjrpjr.github.io/apex-platform-genome-radar/` (`26,657 B < 50 KB`, 0 CDNs, 0 raw emojis)
+- **Public MIT Repository & OCI**: `https://github.com/pjrpjr/apex-platform-genome-radar` (`v1.5.0`, `ghcr.io/pjrpjr/apex-platform-genome-radar:1.5.0`)
+- **Public TG-008 Viral Portal**: `https://pjrpjr.github.io/apex-platform-genome-radar/` (`33,743 B < 50 KB`, 0 CDNs, 0 raw emojis)
 - **Cloud Ingestion & Hosting (0 MB Local Mac RAM)**:
-  - Daily live US-direct crawler on RackNerd: `/root/ainaive-work/apex_genome_radar/run_daily_crawl.sh` (`0 6 * * *` cron -> `/root/ainaive-work/apex_genome_radar/genome.sqlite3`)
-  - Live snapshot: `86` tracked platforms, `80` live HTTP-200 verified, `300` 2nd-order productized launches, `10` X viral launch video patterns, `396` monotonic `diff_events`
-  - Serverless execution via `bazaar-hand-runner` (`127.0.0.1:18890`, `0 MB` idle per card) in `pjrpjr/causal-bazaar-cards` (`commit 5af8d4d`)
-- **Live Non-Founder `bazaar_use` Receipts (`SPEC-006`)**:
-  - `leaderboard` (cold `100%`): `r_4994445ffe5e`
-  - `leaderboard` (warm `ArchiveCache 10%` platform fee): `r_2b5199d08afc` (`charged_micros: 5000`, X-Causal-Paid-Micros)
-  - `launches` (`REA_REVERSE`): `r_58bcbe624c3d` (`3` Treg REA + `1` Monid Amazon 1-star miner)
-  - `dissect` (`treg`): `r_42ed35207a92` (`33` Treg launches)
-  - `dissect` (`monid`): `r_56ee40b89564` (`19` Monid launches + `hypit` + `$0.034` proof)
-  - `x_videos`: `r_c3a042005341`
-  - `diff_feed` (`since_cursor: 0`): `r_dbfe5c2ccd96` (`next_cursor: 5`, `latest_cursor: 396`)
-  - SSRF `$0` zero-charge void (`https://127.0.0.1/blocked`): `r_602b6dd846f3` (`charged_micros: 0`)
-- **Honest External Accounting (`Rule 3.2`)**: `S3` external stranger cash settled = `$0.00` (living card tasked with MCP directory PRs, X viral launch distribution, and expanding 86 -> 100+ platforms).
+  - Daily live US-direct crawler on RackNerd: `/root/ainaive-work/apex_genome_radar/run_daily_crawl.sh` (`0 6 * * *` cron -> `/root/ainaive-work/apex_genome_radar/genome.sqlite3`) + GitHub weekly `weekly-sync.yml`
+  - Live snapshot (`v1.5.0`): `116` tracked platforms, `115` live HTTP-200 verified (`99.1%`), `1,295` noise-purged 2nd-order productized launches (`46` S-tier, `371` A-tier), `158` deduplicated X/video launch patterns, `90` interactive playground platforms, `1,569` monotonic `diff_events`
+  - Serverless execution via `bazaar-hand-runner` (`127.0.0.1:18890`, `0 MB` idle per card) in `pjrpjr/causal-bazaar-cards`
+- **Honest External Accounting (`Rule 3.2`)**: `S3` external stranger cash settled = `$0.00` (distributing across Official MCP Registry, Glama, PaidMCP x402 directory, and Awesome-MCP lists to convert organic external traffic into Base USDC x402 buyers).
