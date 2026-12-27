@@ -1,5 +1,7 @@
 # Apex Platform Genome Radar (`apex-platform-genome`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-apex-platform-genome-radar-61b0da78/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-apex-platform-genome-radar-61b0da78)
+
 > Pure external, zero-coupling intelligence across **Top 115+ revenue-proven Agent-Native platforms** and **YC25/26 standouts**: 2nd-order productized launches, live `sitemap`/`llms.txt`/`blog`/`changelog` diffs, pricing & unit economics, interactive playground telemetry, and X viral launch video persuasion anatomy.
 
 - **Live Causal Bazaar Card (`$0.05` x402 Base Mainnet USDC · Creem/Stripe Card Wallet `$5+`)**: [https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live](https://bazaar.fastmesh.dev/card/apex_platform_genome_radar_live) · [Wallet Top-Up](https://bazaar.fastmesh.dev/wallet) · [50-Card x402 Catalog](https://bazaar.fastmesh.dev/x402/catalog)
